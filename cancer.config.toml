@@ -116,6 +116,9 @@ init = "dp_kmeans++"
 # Maximum number of clusters to fit.
 max_n_clusters = 3
 
+# Minimum number of samples required to fit a GMM. If the number of samples is less than this value, then a single cluster is returned by default.
+min_n_samples = 3
+
 # Whether to apply cluster repulsion to GMM clustering
 repulsion = "False"
 
@@ -183,4 +186,4 @@ bin = "/home/vili4418/sv/bedtools/bin/bedtools"
 [samtools]
 
 # Absolute path to the compiled bedtools binary.
-bin = "/home/vili4418/sv/samtools-1.21/samtools"
+bin = "/data/jake/miniconda3/bin/samtools"
