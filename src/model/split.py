@@ -47,10 +47,10 @@ def split_sv(
     repulsion: bool = False,
     model_comparison_func: str | None = None,
     # stix setup
-    stix_bin: str | None = None,
-    stix_index: str | None = None,
-    stix_database: str | None = None,
-    num_stix_shards: int = 1,
+    # stix_bin: str | None = None,
+    # stix_index: str | None = None,
+    # stix_database: str | None = None,
+    # num_stix_shards: int = 1,
     # flags
     run_split: bool = True,
     filter_reference: bool = True,
@@ -106,26 +106,27 @@ def split_sv(
     # check if this SV has already been queried for in STIX
     stix_file = os.path.join(stix_file_dir, f"{file_name}.txt")
     if not os.path.isfile(stix_file):
-        print(
-            "This variant has not been previously queried or processed. Using STIX to do this now.\n"
-        )
-        # stix path is required if the SV evidence has not been queried for yet
-        if stix_bin is None or stix_index is None or stix_database is None:
-            raise FileNotFoundError(
-                "Missing STIX executable, index, or database path."
-            )
+        raise ValueError(f"# stix result not found for {query_region}")
+        # print(
+        #     "This variant has not been previously queried or processed. Using STIX to do this now.\n"
+        # )
+        # # stix path is required if the SV evidence has not been queried for yet
+        # if stix_bin is None or stix_index is None or stix_database is None:
+        #     raise FileNotFoundError(
+        #         "Missing STIX executable, index, or database path."
+        #     )
 
-        # run the bash script to query stix
-        stix_file = query_stix(
-            query_region,
-            stix_file_dir,
-            stix_bin,
-            stix_index,
-            stix_database,
-            num_stix_shards,
-            parallel,
-            slop,
-        )
+        # # run the bash script to query stix
+        # stix_file = query_stix(
+        #     query_region,
+        #     stix_file_dir,
+        #     stix_bin,
+        #     stix_index,
+        #     stix_database,
+        #     num_stix_shards,
+        #     parallel,
+        #     slop,
+        # )
     else:
         if verbose:
             print("Using previously-queried data from", stix_file, "\n")

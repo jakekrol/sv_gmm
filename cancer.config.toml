@@ -44,7 +44,7 @@ local_intermediate_output_dir = "output/results/processed_svs"
 # Supported formats: .vcf, .vcf.gz, .csv
 # REQUIRED
 # If passing in a CSV file, then it's assumed that the file contains only DEL variants. If passing in a VCF file, then only DEL variants will be extracted from the VCF.
-sv_lookup_file = "merged_dels-recommended-multi_sample.csv"
+sv_lookup_file = "merged_dels-recommended-multi_sample.1sv.csv"
 
 # txt file with one row for each sample ID
 # NOT REQUIRED and will be automatically generated if absent.
