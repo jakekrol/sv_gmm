@@ -31,8 +31,6 @@ from src.utils.write_sv_output import (
     write_post_processed_files,
 )
 
-SLURM_CPUS = int(os.environ.get("SLURM_CPUS_ON_NODE", 1))
-
 
 def get_confusion_matrix(
     sv_subset: pd.DataFrame,
@@ -207,7 +205,8 @@ def run_calibration_test(
         os.makedirs(processed_file_dir)
 
     with multiprocessing.Manager():
-        p = multiprocessing.Pool(SLURM_CPUS)
+        cpus = cfg["resources"]["cpus"]
+        p = multiprocessing.Pool(cpus)
         args = []
         for _, row in sv_df.iterrows():
             args.append(
@@ -559,6 +558,7 @@ def download_stix_data(
     index_path: str,
     database_path: str,
     num_shards: int,
+    cpus: int,
     *,
     mult_q: bool = False,
 ):
@@ -573,7 +573,7 @@ def download_stix_data(
     os.makedirs(partial_outputs_dir, exist_ok=True)
 
     with multiprocessing.Manager():
-        p = multiprocessing.Pool(SLURM_CPUS)
+        p = multiprocessing.Pool(cpus)
         args = []
         for _, row in sv_subset.iterrows():
             args.append(
@@ -641,7 +641,8 @@ def calibrate(cfg: dict):
             cfg["stix"]["index"],
             cfg["stix"]["database"],
             cfg["stix"]["num_shards"],
-            mult_q=mult_q,
+            cfg["resources"]["cpus"],
+            mult_q=mult_q
         )
 
     search_func = cfg["calibrate"]["search_func"]

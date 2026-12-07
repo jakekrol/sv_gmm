@@ -18,9 +18,6 @@ from src.utils.model_helper import reciprocal_overlap
 from src.utils.timeout import break_after
 from src.utils.types import Evidence
 
-SLURM_CPUS = int(os.environ.get("SLURM_CPUS_ON_NODE", 1))
-
-
 def write_reciprocal_overlap(dir: str):
     """Calculates and writes the reciprocal overlap for synthetic data files that have already been written."""
     files = os.listdir(dir)
@@ -221,7 +218,8 @@ def split_synthetic_svs(
         data = generate_sv_coordinates(test_case, svlen)
 
     with multiprocessing.Manager() as manager:
-        p = multiprocessing.Pool(SLURM_CPUS)
+        cpus = cfg["resources"]["cpus"]
+        p = multiprocessing.Pool(cpus)
         results = manager.list()
         args = []
         for case, r, svs in data:

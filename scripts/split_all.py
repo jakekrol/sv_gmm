@@ -27,9 +27,6 @@ from src.utils.write_sv_output import (
     write_post_processed_files,
 )
 
-SLURM_CPUS = int(os.environ.get("SLURM_CPUS_ON_NODE", 1))
-
-
 def run_split_trial(
     row: dict,
     cfg: dict,
@@ -138,10 +135,6 @@ def download_stix_data_inner(row: pd.Series, cfg: dict):
         # cfg["stix"]["num_shards"],
         True,
     )
-    # debug
-    print("# DEBUG exit after 1 query set")
-    import sys
-    sys.exit()
     print(f"Downloaded STIX data {stix_file}", flush=True)
 
 
@@ -154,7 +147,8 @@ def download_stix_data(svs: pd.DataFrame, cfg: dict):
     os.makedirs(partial_outputs_dir, exist_ok=True)
 
     with multiprocessing.Manager():
-        p = multiprocessing.Pool(SLURM_CPUS)
+        cpus = cfg["resources"]["cpus"]
+        p = multiprocessing.Pool(cpus)
         args = []
         for _, row in svs.iterrows():
             args.append((row, cfg))
@@ -200,7 +194,8 @@ def split_all(
     svs = svs[~svs["id"].isin(processed_svs)]
 
     with multiprocessing.Manager():
-        p = multiprocessing.Pool(SLURM_CPUS)
+        cpus = cfg["resources"]["cpus"]
+        p = multiprocessing.Pool(cpus)
         args = [
             (row.to_dict(), cfg, population_size, insert_size_lookup)
             for _, row in svs.iterrows()
