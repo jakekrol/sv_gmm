@@ -39,6 +39,11 @@ def run_split_trial(
     reads, num_samples = get_raw_data(
         row, cfg, filter_reference_samples=True, verbose=False
     )
+    plot=True
+    plot_file = os.path.join(
+        os.path.join(cfg['paths']['output_dir'], 'plots'),
+        f"{chr}:{L}_{chr}:{R}.txt"
+    )
 
     # load model parameters from the config file
     raw_model = cfg.get("model", {})
@@ -56,6 +61,8 @@ def run_split_trial(
         if v is not None
     }
     model_params["insert_size_lookup"] = insert_size_lookup
+    model_params['plot'] = True
+    model_params['plot_file'] = plot_file
 
     if reads.empty:
         # if no samples have any data supporting the SV then not included
